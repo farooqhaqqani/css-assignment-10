@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Atelier Studio - Interior Design</title>
+  <style>
+    :root {
+      --primary: #b8860b;
+      --primary-hover: #966d09;
+      --bg-dark: #121212;
+      --bg-card: #1e1e1e;
+      --text-light: #f5f5f5;
+      --text-muted: #a0a0a0;
+      --border-color: #333333;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-light);
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* Navigation */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.5rem 5%;
+      background: rgba(18, 18, 18, 0.95);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+    }
+
+    .logo span {
+      font-weight: 300;
+      color: var(--text-muted);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    .btn {
+      padding: 0.75rem 1.5rem;
+      border-radius: 4px;
+      border: none;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--primary-hover);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--text-light);
+      border: 1px solid var(--text-light);
+    }
+
+    .btn-outline:hover {
+      background: var(--text-light);
+      color: var(--bg-dark);
+    }
+
+    /* Hero Section */
+    .hero {
+      min-height: 85vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 0 5%;
+      background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), 
+                  url('https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1600&q=80') center/cover;
+    }
+
+    .hero h1 {
+      font-size: 3.5rem;
+      margin-bottom: 1.5rem;
+      max-width: 900px;
+      line-height: 1.2;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      color: var(--text-muted);
+      max-width: 650px;
+      margin-bottom: 2rem;
+    }
+
+    .filter-tags {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 2.5rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .tag {
+      padding: 0.5rem 1.2rem;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 20px;
+      backdrop-filter: blur(5px);
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .tag.active, .tag:hover {
+      background: var(--text-light);
+      color: var(--bg-dark);
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 1rem;
+    }
+
+    /* Stats Section */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 2rem;
+      padding: 4rem 5%;
+      background-color: #181818;
+      text-align: center;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .stat-item h2 {
+      font-size: 2.5rem;
+      color: var(--primary);
+    }
+
+    .stat-item p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      letter-spacing: 1px;
+    }
+
+    /* Services Section */
+    .services {
+      padding: 5rem 5%;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 3.5rem;
+    }
+
+    .section-title span {
+      color: var(--primary);
+      text-transform: uppercase;
+      font-size: 0.85rem;
+      letter-spacing: 2px;
+    }
+
+    .section-title h2 {
+      font-size: 2.5rem;
+      margin-top: 0.5rem;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+
+    .service-card {
+      background-color: var(--bg-card);
+      padding: 2.5rem;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+      transition: transform 0.3s ease;
+    }
+
+    .service-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .service-card h3 {
+      font-size: 1.4rem;
+      margin-bottom: 1rem;
+    }
+
+    .service-card p {
+      color: var(--text-muted);
+      margin-bottom: 1.5rem;
+      font-size: 0.95rem;
+    }
+
+    .service-card a {
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    /* Contact Section */
+    .contact {
+      padding: 5rem 5%;
+      background-color: #181818;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+    }
+
+    .contact-form form {
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%;
+      padding: 1rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 4px;
+      color: var(--text-light);
+    }
+
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+      outline: 1px solid var(--primary);
+    }
+
+    .contact-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+      justify-content: center;
+    }
+
+    .info-item h4 {
+      color: var(--primary);
+      margin-bottom: 0.3rem;
+    }
+
+    /* Footer */
+    footer {
+      padding: 3rem 5% 1.5rem;
+      border-top: 1px solid var(--border-color);
+      background-color: var(--bg-dark);
+    }
+
+    .footer-content {
+      display: grid;
+      grid-template-columns: 2fr repeat(3, 1fr);
+      gap: 3rem;
+      margin-bottom: 3rem;
+    }
+
+    .footer-col h4 {
+      margin-bottom: 1.2rem;
+      color: var(--text-light);
+    }
+
+    .footer-col ul {
+      list-style: none;
+    }
+
+    .footer-col ul li {
+      margin-bottom: 0.6rem;
+    }
+
+    .footer-col ul li a {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    .footer-col ul li a:hover {
+      color: var(--primary);
+    }
+
+    .footer-bottom {
+      text-align: center;
+      padding-top: 2rem;
+      border-top: 1px solid var(--border-color);
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+
+    @media (max-width: 768px) {
+      .contact {
+        grid-template-columns: 1fr;
+      }
+      .footer-content {
+        grid-template-columns: 1fr 1fr;
+      }
+      .hero h1 {
+        font-size: 2.3rem;
+      }
+      .nav-links {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header / Navigation -->
+  <header class="navbar">
+    <div class="logo">ATELIER <span>STUDIO</span></div>
+    <ul class="nav-links">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#work">Our Work</a></li>
+      <li><a href="#process">Process</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a href="#contact" class="btn btn-primary">Book Consultation</a>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <h1>Transforming Spaces Into Extraordinary Experiences</h1>
+    <p>Award-winning interior design studio crafting timeless, sophisticated environments for discerning clients across residential, commercial, and hospitality sectors.</p>
+    
+    <div class="filter-tags">
+      <span class="tag active">Residential (18)</span>
+      <span class="tag">Commercial (12)</span>
+      <span class="tag">Hospitality (9)</span>
+      <span class="tag">Retail (8)</span>
+    </div>
+
+    <div class="hero-buttons">
+      <a href="#work" class="btn btn-primary">View Portfolio &rarr;</a>
+      <a href="#contact" class="btn btn-outline">Book Consultation</a>
+    </div>
+  </section>
+
+  <!-- Statistics -->
+  <section class="stats">
+    <div class="stat-item">
+      <h2>47+</h2>
+      <p>PROJECTS COMPLETED</p>
+    </div>
+    <div class="stat-item">
+      <h2>15+</h2>
+      <p>YEARS EXPERIENCE</p>
+    </div>
+    <div class="stat-item">
+      <h2>12</h2>
+      <p>DESIGN AWARDS</p>
+    </div>
+    <div class="stat-item">
+      <h2>100%</h2>
+      <p>CLIENT SATISFACTION</p>
+    </div>
+  </section>
+
+  <!-- Services Section -->
+  <section class="services" id="services">
+    <div class="section-title">
+      <span>Our Expertise</span>
+      <h2>Comprehensive Design Services</h2>
+    </div>
+    <div class="services-grid">
+      <div class="service-card">
+        <h3>Residential Design</h3>
+        <p>Creating personalized living environments that reflect your lifestyle, taste, and the way you truly live in your home.</p>
+        <a href="#contact">Learn more &rarr;</a>
+      </div>
+      <div class="service-card">
+        <h3>Commercial Design</h3>
+        <p>Designing productive, inspiring workspaces that strengthen your brand identity and enhance employee wellbeing.</p>
+        <a href="#contact">Learn more &rarr;</a>
+      </div>
+      <div class="service-card">
+        <h3>Hospitality Design</h3>
+        <p>Crafting memorable guest experiences through thoughtful spatial design for hotels, restaurants, and boutique venues.</p>
+        <a href="#contact">Learn more &rarr;</a>
+      </div>
+      <div class="service-card">
+        <h3>Color & Material Consulting</h3>
+        <p>Expert guidance on color palettes, finishes, and material selections that create cohesive, harmonious interiors.</p>
+        <a href="#contact">Learn more &rarr;</a>
+      </div>
+      <div class="service-card">
+        <h3>Space Planning</h3>
+        <p>Optimizing layouts for functionality and flow, ensuring every square foot serves a purpose while maintaining balance.</p>
+        <a href="#contact">Learn more &rarr;</a>
+      </div>
+      <div class="service-card">
+        <h3>Renovation Management</h3>
+        <p>Full-service renovation oversight from demolition to final styling, coordinating contractors and ensuring quality.</p>
+        <a href="#contact">Learn more &rarr;</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Form Section -->
+  <section class="contact" id="contact">
+    <div class="contact-form">
+      <div class="section-title" style="text-align: left; margin-bottom: 2rem;">
+        <span>Get in Touch</span>
+        <h2>Start Your Design Journey</h2>
+      </div>
+      <form action="#" method="POST" onsubmit="event.preventDefault(); alert('Consultation request sent!');">
+        <div class="form-group">
+          <input type="text" placeholder="Your Name *" required>
+        </div>
+        <div class="form-group">
+          <input type="email" placeholder="you@example.com *" required>
+        </div>
+        <div class="form-group">
+          <input type="tel" placeholder="(555) 000-0000">
+        </div>
+        <div class="form-group">
+          <select required>
+            <option value="" disabled selected>Select a service...</option>
+            <option value="residential">Residential Design</option>
+            <option value="commercial">Commercial Design</option>
+            <option value="hospitality">Hospitality Design</option>
+            <option value="consulting">Color & Material Consulting</option>
+            <option value="planning">Space Planning</option>
+            <option value="renovation">Renovation Management</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <textarea rows="4" placeholder="Tell us about your project..." required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary">Send Message</button>
+      </form>
+    </div>
+
+    <div class="contact-info">
+      <div class="info-item">
+        <h4>Phone</h4>
+        <p>(555) 284-9103</p>
+      </div>
+      <div class="info-item">
+        <h4>Email</h4>
+        <p><a href="mailto:hello@atelierstudio.com">hello@atelierstudio.com</a></p>
+      </div>
+      <div class="info-item">
+        <h4>Studio</h4>
+        <p>55 Design District Miami, FL 33137</p>
+      </div>
+      <div class="info-item">
+        <h4>Studio Hours</h4>
+        <p>Monday - Friday: 9:00 AM - 6:00 PM</p>
+        <p>Saturday: 10:00 AM - 3:00 PM</p>
+        <p>Sunday: Closed</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-content">
+      <div class="footer-col">
+        <div class="logo" style="margin-bottom: 1rem;">ATELIER <span>STUDIO</span></div>
+        <p style="color: var(--text-muted); font-size: 0.9rem;">Award-winning interior design studio transforming spaces into extraordinary experiences across Miami.</p>
+      </div>
+      <div class="footer-col">
+        <h4>SERVICES</h4>
+        <ul>
+          <li><a href="#services">Residential Design</a></li>
+          <li><a href="#services">Commercial Design</a></li>
+          <li><a href="#services">Hospitality Design</a></li>
+          <li><a href="#services">Renovation Management</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>RESOURCES</h4>
+        <ul>
+          <li><a href="#work">Portfolio</a></li>
+          <li><a href="#">Design Blog</a></li>
+          <li><a href="#">Style Guide</a></li>
+          <li><a href="#">Pricing</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>COMPANY</h4>
+        <ul>
+          <li><a href="#">About</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Press</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 Atelier Studio. All rights reserved.</p>
+    </div>
+  </footer>
+
+</body>
+</html>''
+</body>
+</html>
